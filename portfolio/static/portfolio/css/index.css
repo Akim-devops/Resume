@@ -1,0 +1,311 @@
+/* ------------------------------------------------- */
+/* RESET & BASE */
+html {
+    scroll-behavior: smooth;
+}
+/* ------------------------------------------------- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Open Sans", sans-serif; color: #272829; background: #fff; line-height: 1.6; }
+a { text-decoration: none; color: #149ddd; }
+
+/* ------------------------------------------------- */
+/* LAYOUT: SIDEBAR + CONTENT */
+/* ------------------------------------------------- */
+.wrapper { display: flex; width: 100%; }
+
+/* Левая панель (Sidebar) */
+.sidebar {
+    width: 300px;
+    height: 100vh;
+    background: #040b14;
+    color: #fff;
+    position: fixed;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.profile { text-align: center; margin-bottom: 30px; }
+.profile img { width: 120px; border-radius: 50%; border: 8px solid #2c2f3f; }
+.profile h3 { margin: 15px 0; color: #fff; }
+.socials a { color: #fff; font-size: 18px; margin: 0 5px; opacity: 0.5; }
+.socials a:hover { opacity: 1; }
+
+/* Навигация */
+.sidebar ul { list-style: none; margin-top: 20px; }
+.sidebar ul li { margin: 20px 0; }
+.sidebar ul li a { color: #a8a9b4; font-weight: 600; display: flex; align-items: center; }
+.sidebar ul li a i { margin-right: 15px; width: 20px; }
+.sidebar ul li a:hover { color: #fff; }
+
+/* Правая часть (Контент) */
+.content { margin-left: 300px; width: calc(100% - 300px); }
+
+/* ------------------------------------------------- */
+/* SECTIONS STYLING */
+/* ------------------------------------------------- */
+.content-section { padding: 60px 50px; }
+.hero-section {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('/static/portfolio/img/photo1.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+.hero-overlay h1 { font-size: 64px; }
+
+/* Заголовки */
+h2 { font-size: 32px; color: #173b6c; margin-bottom: 10px; }
+.underline { width: 50px; height: 3px; background: #149ddd; margin-bottom: 30px; }
+
+/* ------------------------------------------------- */
+/* RESUME & PROJECTS */
+/* ------------------------------------------------- */
+.about-content-block { display: flex; gap: 40px; }
+.about-photo { width: 300px; height: 300px; object-fit: cover; }
+.details-list { margin-bottom: 20px; }
+
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+.project-card { border: 1px solid #eee; padding: 20px; border-radius: 8px; transition: 0.3s; }
+.project-card:hover { border-color: #149ddd; }
+.icon-large { font-size: 40px; color: #149ddd; margin-bottom: 15px; }
+
+/* ------------------------------------------------- */
+/* CONTACT FORM */
+/* ------------------------------------------------- */
+.contact-form-container { max-width: 600px; }
+.join-form-area label { display: block; margin: 15px 0 5px; font-weight: bold; }
+.join-form-area input, .join-form-area textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dcdcdc;
+    border-radius: 4px;
+}
+.join-form-area textarea { height: 150px; }
+.submit-btn-contact {
+    margin-top: 20px;
+    background: #149ddd;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.submit-btn-contact:hover { background: #067fb0; }
+
+/* Контейнер-линия */
+.resume-container {
+    border-left: 2px solid #1f5297; /* Синяя линия */
+    margin-left: 20px; /* Отступ от левого края */
+    padding-left: 30px; /* Расстояние между линией и контентом */
+}
+
+/* Каждый блок опыта */
+.resume-item {
+    position: relative; /* Важно для позиционирования точки */
+    margin-bottom: 40px; /* Расстояние между работами */
+}
+
+/* Кружочек на линии */
+.resume-item::before {
+    content: '';
+    position: absolute;
+    left: -40px; /* Настройка позиции точки на линии */
+    top: 0;
+    width: 15px;
+    height: 15px;
+    background: #fff;
+    border: 2px solid #1f5297;
+    border-radius: 50%;
+}
+
+/* Дата в сером блоке */
+.timeline-date {
+    display: inline-block;
+    background: #e4edf7;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 10px 0;
+    color: #050d18;
+}
+
+/* Контейнер для навыков */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.skill-category h4 {
+    margin-bottom: 15px;
+    color: #173b6c;
+    border-left: 3px solid #149ddd;
+    padding-left: 10px;
+}
+
+/* Красивые теги (badges) */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tags span {
+    background: #fff;
+    border: 1px solid #149ddd;
+    color: #149ddd;
+    padding: 6px 14px;
+    border-radius: 50px; /* Округлые края */
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* Эффект при наведении */
+.tags span:hover {
+    background: #149ddd;
+    color: #fff;
+    cursor: default;
+}
+
+/* ------------------------------------------------- */
+/* PROJECTS SECTION STYLING */
+/* ------------------------------------------------- */
+
+.project-intro-text {
+    margin-bottom: 30px;
+    color: #666;
+}
+
+.projects-grid {
+    display: grid;
+    /* Делаем 3 колонки, как на скриншоте */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+}
+
+.project-card {
+    /* Стиль карточки: белый фон, легкая тень, чтобы выглядело, как блок */
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.project-icon-wrapper {
+    /* Стили для кружка с иконкой */
+    width: 60px;
+    height: 60px;
+    background-color: #e4f0ff; /* Очень светло-голубой фон */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.icon-large {
+    font-size: 28px;
+    color: #149ddd; /* Синий цвет иконки */
+}
+
+.project-card h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #173b6c;
+}
+
+.project-card p {
+    flex-grow: 1; /* Позволяет описанию занять все доступное место */
+    margin-bottom: 15px;
+    color: #444;
+}
+
+/* ------------------------------------------------- */
+/* FOOTER STYLING */
+/* ------------------------------------------------- */
+footer {
+    background: #040b14; /* Темный фон, как в сайдбаре */
+    color: #6c757d; /* Светло-серый текст */
+    padding: 30px 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.design-credit a {
+    color: #149ddd; /* Синий для ссылок в футере */
+    border-bottom: 1px solid #149ddd;
+}
+
+/* ------------------------------------------------- */
+/* BACK TO TOP BUTTON (Стрелка Вверх) */
+/* ------------------------------------------------- */
+.back-to-top {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    background: #149ddd;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: none; /* Скрыто по умолчанию */
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 18px;
+    transition: opacity 0.3s, background 0.3s;
+    opacity: 0.8;
+    z-index: 999;
+}
+
+.back-to-top:hover {
+    opacity: 1;
+    background: #067fb0;
+}
+
+/* Адаптивность для секции проектов */
+@media (max-width: 1200px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr); /* Две колонки на средних экранах */
+    }
+}
+
+@media (max-width: 768px) {
+    .projects-grid {
+        grid-template-columns: 1fr; /* Одна колонка на маленьких экранах */
+    }
+}
+
+/* Убедитесь, что стили Resume (timeline) и Skills (tag-grid) остались в силе */
+
+
+
+/* ------------------------------------------------- */
+/* MOBILE RESPONSIVE */
+/* ------------------------------------------------- */
+@media (max-width: 992px) {
+    .sidebar { display: none; } /* Скрыть боковую панель на мобильных */
+    .content { margin-left: 0; width: 100%; }
+}
