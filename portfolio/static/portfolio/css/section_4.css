@@ -1,61 +1,86 @@
-/* ------------------------------------------------- */
-/* Проекты */
-/* ------------------------------------------------- */
-
-.project-intro-text {
-    margin-bottom: 30px;
-    color: #666;
-}
-
 .projects-grid {
     display: grid;
-    /* Делаем 3 колонки, как на скриншоте */
     grid-template-columns: repeat(3, 1fr); 
     gap: 30px;
+    margin-top: 40px;
 }
 
 .project-card {
-    /* Стиль карточки: белый фон, легкая тень, чтобы выглядело, как блок */
     background: #fff;
-    padding: 30px;
-    border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    overflow: hidden; /* Чтобы картинка не вылетала за скругления */
     display: flex;
     flex-direction: column;
+    transition: transform 0.3s ease;
 }
 
 .project-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transform: translateY(-8px);
 }
 
-.project-icon-wrapper {
-    /* Стили для кружка с иконкой */
-    width: 60px;
-    height: 60px;
-    background-color: #e4f0ff; /* Очень светло-голубой фон */
-    border-radius: 50%;
+/* Контейнер для фото */
+.project-image-header {
+    width: 100%;
+    height: 220px; /* Высота области со скриншотом */
+    background: #f0f4f8;
+    border-bottom: 1px solid #eee;
+}
+
+.project-image-header img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Заполняет блок без искажений */
+    object-position: top; /* Всегда показывает шапку сайта */
+    object-fit: contain; 
+}
+
+/* Контентная часть */
+.project-info {
+    padding: 20px;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 15px;
+    flex-direction: column;
+    flex-grow: 1;
 }
 
-.icon-large {
-    font-size: 28px;
-    color: #149ddd; /* Синий цвет иконки */
-}
-
-.project-card h3 {
-    font-size: 1.3rem;
-    font-weight: 600;
+.project-info h3 {
+    font-size: 1.2rem;
     margin-bottom: 10px;
     color: #173b6c;
 }
 
-.project-card p {
-    flex-grow: 1; /* Позволяет описанию занять все доступное место */
-    margin-bottom: 15px;
-    color: #444;
+.project-info p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    flex-grow: 1; /* Чтобы кнопки всегда были на одном уровне */
+}
+
+.project-link {
+    color: #149ddd;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.project-link:hover {
+    text-decoration: underline;
+}
+
+.no-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #ccd6e0;
+    font-size: 40px;
+}
+
+/* Адаптив для телефонов */
+@media (max-width: 992px) {
+    .projects-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 576px) {
+    .projects-grid { grid-template-columns: 1fr; }
 }

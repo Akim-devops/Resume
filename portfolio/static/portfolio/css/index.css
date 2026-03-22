@@ -1,13 +1,33 @@
 html {
     scroll-behavior: smooth;
+    height: 100%;
+    margin: 0;
 }
 /* ------------------------------------------------- */
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: "Open Sans", sans-serif; color: #272829; background: #fff; line-height: 1.6; }
+body { font-family: "Open Sans", sans-serif; color: #272829; background: #fff; line-height: 1.6; body {
+    display: flex;
+    flex-direction: column; /* Элементы идут сверху вниз */
+    height: 100%; /* Обязательно! Чтобы body занял весь экран */
+    margin: 0;
+
+}}
 a { text-decoration: none; color: #149ddd; }
 
-.wrapper { display: flex; width: 100%; }
+.wrapper {
+    display: flex;
+    flex: 1 0 auto; /* Растягивается и заполняет пустоту */
+    width: 100%;
+}
 
+
+.content { 
+    margin-left: 300px; /* Твоя ширина сайдбара */
+    width: calc(100% - 300px);
+    flex: 1; /* ЭТО КЛЮЧЕВОЙ ЭЛЕМЕНТ! Он заставляет контент занимать всё доступное место. */
+    display: flex;
+    flex-direction: column; /* Чтобы секции внутри контента шли друг за другом */
+}
 /* Левая панель (Sidebar) */
 .sidebar {
     width: 300px;
@@ -21,10 +41,19 @@ a { text-decoration: none; color: #149ddd; }
 }
 
 .profile { text-align: center; margin-bottom: 30px; }
-.profile img { width: 120px; border-radius: 50%; border: 8px solid #2c2f3f; }
 .profile h3 { margin: 15px 0; color: #fff; }
 .socials a { color: #fff; font-size: 18px; margin: 0 5px; opacity: 0.5; }
 .socials a:hover { opacity: 1; }
+
+.profile img {
+    width: 120px;
+    height: 120px;          /* Обязательно: высота должна быть равна ширине */
+    object-fit: cover;      /* Обрезает края, чтобы фото не сплющивалось */
+    border-radius: 50%;     /* Делает круг */
+    border: 8px solid #2c2f3f;
+    display: block;         /* Убирает лишние отступы снизу */
+    margin: 0 auto;         /* Центрирует внутри блока */
+}
 
 /* Навигация */
 .sidebar ul { list-style: none; margin-top: 20px; }
@@ -36,26 +65,9 @@ a { text-decoration: none; color: #149ddd; }
 ------------------------------------------- */
 /* Footer */
 /* ------------------------------------------------- */
-footer {
-    background: #040b14; /* Темный фон, как в сайдбаре */
-    color: #6c757d; /* Светло-серый текст */
-    padding: 30px 0;
-    text-align: center;
-    font-size: 14px;
-}
 
-.footer-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    margin: px;
-}
 
-.design-credit a {
-    color: #149ddd; /* Синий для ссылок в футере */
-    border-bottom: 1px solid #149ddd;
-}
+/* Обращаемся максимально конкретно */
 
 /* ------------------------------------------------- */
 /* (Стрелка Вверх) */
@@ -83,6 +95,19 @@ footer {
     background: #067fb0;
 }
 
+footer {
+    background: #040b14;
+    color: #ffffff;
+    padding: 30px 0;
+    width: 100%;
+    margin-left: 0; /* Убираем внешний отступ */
+    padding-left: 300px; 
+    text-align: center;
+    box-sizing: border-box; /* Чтобы padding не раздул ширину больше 100% */
+    margin-top: auto; 
+    position: relative;
+    z-index: 10; /* Чтобы быть поверх или наравне с контентом */
+}
 
 
 /* Адаптивность для секции проектов */

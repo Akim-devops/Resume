@@ -17,3 +17,95 @@ h2 { font-size: 32px; color: #173b6c; margin-bottom: 10px; }
 .project-card { border: 1px solid #eee; padding: 20px; border-radius: 8px; transition: 0.3s; }
 .project-card:hover { border-color: #149ddd; }
 .icon-large { font-size: 40px; color: #149ddd; margin-bottom: 15px; }
+
+/* 1. Общий контейнер "Обо мне" */
+.about-content-block {
+    display: flex;
+    gap: 30px;
+    margin-top: 30px;
+    align-items: flex-start;
+}
+
+/* 2. Фотография */
+.about-photo {
+    width: 320px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    flex-shrink: 0;
+}
+
+/* 3. Контейнер с данными и навыками */
+.about-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* 4. Сетка данных (2 колонки) */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    background: #fdfdfd;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #edf2f9;
+}
+
+.info-grid p {
+    font-size: 14px;
+    color: #444;
+}
+
+.info-grid p strong {
+    color: #173b6c;
+    display: block; /* Заголовок над значением */
+    margin-bottom: 2px;
+}
+
+/* 5. Блок Soft Skills */
+.skills-box {
+    padding: 20px;
+    background: #f8fbfe;
+    border-left: 5px solid #149ddd;
+    border-radius: 5px;
+}
+
+.skills-box h3 {
+    margin-bottom: 15px;
+    color: #173b6c;
+    font-size: 1.2rem;
+}
+
+.skills-box p {
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* 6. Адаптивность (чтобы дизайн не ломался на мобильных) */
+@media (max-width: 900px) {
+    .about-content-block {
+        flex-direction: column;
+    }
+    .about-photo {
+        width: 100%;
+        height: auto;
+    }
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Красивая "шапка" для текста */
+.intro-text {
+    font-size: 16px;
+    font-style: italic;
+    color: #555;
+    margin-bottom: 25px;
+    border-left: 3px solid #eee;
+    padding-left: 15px;
+}

@@ -18,4 +18,13 @@ class Offers(models.Model):
         verbose_name = "Входящий оффер"
         verbose_name_plural = "Входящие офферы"
 
-        
+class Projects(models.Model):
+    title = models.CharField(max_length= 100, verbose_name= 'Наименование проекта')
+    description_project = models.CharField(max_length= 100, verbose_name= 'Описание проекта')
+    image_project = models.ImageField(upload_to='vacancies/%Y/%m/', verbose_name="Фото", blank=True, null=True)
+    link = models.URLField(
+        max_length=200, 
+        verbose_name="Название проекта", 
+        blank=True, 
+        null=True
+    )

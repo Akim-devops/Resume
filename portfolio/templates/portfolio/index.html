@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+    {% load static %}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Developer | Akimov Danil</title>
+    <link rel="icon" type="image/x-icon" href="{% static 'portfolio/img/logo.png' %}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="/static/portfolio/css/index.css">
     <link rel="stylesheet" href="/static/portfolio/css/section_1.css">
@@ -18,7 +20,7 @@
     <div class="wrapper">
         <nav class="sidebar">
             <div class="profile">
-                <img src="/static/portfolio/img/photo1.jpg" alt="Profile Picture">
+                <img src="/static/portfolio/img/photo2.jpg" alt="Profile Picture">
                 <h3>Akimov Danil</h3>
                 <div class="socials">
                     <a href="https://github.com/Akim-devops"><i class="fab fa-github"></i></a>
@@ -53,40 +55,37 @@
                     «Мой путь в программировании начался в 19 лет, и с тех пор разработка для меня — 
                     это не просто хобби, а осознанный выбор профессии. Я из тех людей, кому искренне нравится 
                     решать задачи, а если не получается решить какую-то задачу, искать решение, учиться и продолжать дальше.
-                    <br>Сейчас я сфокусирован на Python-разработке. Прошел путь от первых скриптов до создания собственных проектов 
+                    <Сейчас я сфокусирован на Python-разработке. Прошел путь от первых скриптов до создания собственных проектов 
                     . Мне нравится разбираться, как всё устроено под капотом, будь то работа с базами 
                     данных или архитектура API.
-                    <br>Я ищу команду, где смогу приносить пользу, работая над реальными задачами. 
+                    Я ищу команду, где смогу приносить пользу, работая над реальными задачами. 
                     Готов брать на себя ответственность, быстро учиться у старших коллег 
                     и погружаться в сложные легаси-системы или новые фичи. Моя цель — не просто писать работающий код,
                     а создавать надежные и масштабируемые бэкенд-сервисы»
                 </p>
-                <br>
+                
                 <div class="about-content-block">
                     <img src="/static/portfolio/img/photo1.jpg" alt="About Photo" class="about-photo">
                     
                     <!-- Описание -->
-                    <div class="details-and-skills">
-                        <div class="details-list">
+                    <div class="about-content">
+                        <div class="info-grid">
                             <p><strong>Возраст:</strong> 25</p>
                             <p><strong>Email:</strong> danil.rqq@mail.ru</p>
                             <p><strong>Образования:</strong> Высшее: Медико-биологическая кафедра - спортивная тренировка 2023</p>
-                        </div>
-
-                        <div class="details-list">
                             <p><strong>Номер Телефона:</strong> 8914-130-49-15</p>
                             <p><strong>Город:</strong> г. Чита, Забайкальский край</p>
                         </div>
                         
-                        <div class="technical-skills">
+                        <div class="skills-box">
                             <h3>Soft Skills</h3>
                             <p><strong>Командное взаимодействие:</strong> умею слушать, конструктивно обсуждать задачи 
                                 и аргументировать свои технические решения без токсичности.</p>
-                            <p><strong>Работа с неопределенностью: :</strong> не паникую, когда требования меняются «на лету» или 
+                            <p><strong>Работа с неопределенностью:</strong> не паникую, когда требования меняются «на лету» или 
                                 задача описана абстрактно — умею задавать правильные вопросы, чтобы прояснить детали.</p>
                             <p><strong>Управление приоритетами:</strong> благодаря опыту в госсекторе, приучен соблюдать дедлайны 
                                 и грамотно распределять время между текучкой и важными проектами.</p>
-                            <p><strong>Внимание к деталям::</strong> привычка следовать установленным регламентам и 
+                            <p><strong>Внимание к деталям:</strong> привычка следовать установленным регламентам и 
                                 стандартам разработки. Фокусируюсь на читаемости кода и покрытии его проверками. </p>
                         </div>
                     </div>
@@ -182,49 +181,34 @@
                     Я добавил ссылки на страницы GitHub каждого из своих личных проектов.
                 </p>
 
-                <div class="projects-grid">
+            <!-- Контейнер для сетки (обязательно снаружи цикла) -->
+            <div class="projects-grid">
+            {% for p in projects %}
+                <div class="project-card">
+                    <div class="project-image-header">
+                        {% if p.image_project %}
+                            <img src="{{ p.image_project.url }}" alt="{{ p.title }}">
+                        {% else %}
+                            <div class="no-image"><i class="fas fa-laptop-code"></i></div>
+                        {% endif %}
+                    </div>
                     
-                    {% if projects %}
-                        {% for project in projects %}
-                            <div class="project-card dynamic-card">
-                                <div class="project-icon-wrapper">
-                                    <i class="fas fa-folder-open icon-large"></i> 
-                                </div>
-                                <h3>{{ project.title }}</h3>
-                                <p>{{ project.description }}</p>
-                                <!-- Предполагаем, что в вашей модели есть ссылка на демо или GitHub -->
-                                <a href="{{ project.github_link }}" target="_blank">View Project &rarr;</a>
-                            </div>
-                        {% endfor %}
-                    {% else %}
-                        <!-- ЗАГЛУШКА (для примера, как это будет выглядеть) -->
-                        <div class="project-card">
-                            <div class="project-icon-wrapper">
-                                <i class="fas fa-folder-open icon-large"></i>
-                            </div>
-                            <h3>Huddle Up (Выпускной проект)</h3>
-                            <p>Веб-приложение для фэнтези-футбола, в котором пользователи вместе управляют командой...</p>
-                            <a href="#">View Project &rarr;</a>
-                        </div>
-                        <div class="project-card">
-                            <div class="project-icon-wrapper">
-                                <i class="fas fa-folder-open icon-large"></i>
-                            </div>
-                            <h3>Статистика MLB</h3>
-                            <p>Веб-приложение, отображающее статистические данные лидеров лиги MLB...</p>
-                            <a href="#">View Project &rarr;</a>
-                        </div>
-                        <div class="project-card">
-                            <div class="project-icon-wrapper">
-                                <i class="fas fa-folder-open icon-large"></i>
-                            </div>
-                            <h3>Плейлисты Spotify</h3>
-                            <p>Веб-приложение, использующее API Spotify для создания и обновления плейлистов...</p>
-                            <a href="#">View Project &rarr;</a>
-                        </div>
-                    {% endif %}
+                    <div class="project-info">
+                        <h3>{{ p.title }}</h3>
+                        <p>{{ p.description }}</p>
 
+                        {% if p.link %}
+                            <a href="{{ p.link }}" target="_blank" class="project-link">Ссылка на проект &rarr;</a>
+                        {% else %}
+                            <span class="no-link">No Link</span>
+                        {% endif %}
+                    </div>
                 </div>
+            {% empty %}
+                <p>Проектов пока нет.</p>
+            {% endfor %}
+        </div>
+
             </section>
 
             <!-- СЕКЦИЯ 5: Обратная связь -->
@@ -236,7 +220,7 @@
                     <p class="form-prompt">Я открыт к новым предложениям и интересным задачам в бэкенд-разработке. Оставьте заявку, и мы обсудим, чем я могу быть полезен вашей команде.</p>
                     
                     <!-- ФОРМА DJANGO (Используем ModelForm: JoinVacancy) -->
-                    <form method="post" class="join-form-area">
+                    <form method="post" class="join-form-area" data-js-form="vacancy">
                         {% csrf_token %}
 
                         <!-- Отображение полей формы (стили будут заданы в CSS) -->
@@ -254,29 +238,24 @@
                         
                         {% if form.errors %}
                             <div class="error-summary">
-                                Please fix the errors above before submitting.
+                                Пожалуйста, исправьте указанные выше ошибки перед отправкой.
                             </div>
                         {% endif %}
 
                         <button type="submit" class="submit-btn-contact">Отправить предложение о вакансии</button>
                     </form>
+                    <script src="{% static 'portfolio/js/index.js' %}"></script>
                 </div>
             </section>
-
         </main>
     </div>
-    
-    <footer>
-        <div class="container footer-content">
-            <p>&copy; 2026 Akimov Danil. Все права защищены.</p>
-        </div>
-    </footer>
-
     <!-- Кнопка "Вверх" (Стрелка) -->
     <a href="#home" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
 
 </body>
-</html>
-
-</body>
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Akimov Danil. Все права защищены.</p>
+        </div>
+    </footer>
 </html>
