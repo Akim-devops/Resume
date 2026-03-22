@@ -2,7 +2,6 @@ from django.views.generic import CreateView
 from .models import Offers
 from .forms import JoinVacancy
 
-
 class IndexView(CreateView):
     template_name = 'portfolio/index.html'
     form_class = JoinVacancy

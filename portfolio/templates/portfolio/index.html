@@ -6,6 +6,12 @@
     <title>Developer | Akimov Danil</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="/static/portfolio/css/index.css">
+    <link rel="stylesheet" href="/static/portfolio/css/section_1.css">
+    <link rel="stylesheet" href="/static/portfolio/css/section_2.css">
+    <link rel="stylesheet" href="/static/portfolio/css/section_3.css">
+    <link rel="stylesheet" href="/static/portfolio/css/section_4.css">
+    <link rel="stylesheet" href="/static/portfolio/css/section_5.css">
+
 </head>
 <body>
 
@@ -21,11 +27,11 @@
             </div>
             
             <ul>
-                <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
-                <li><a href="#about"><i class="fas fa-user"></i> About</a></li>
-                <li><a href="#resume"><i class="fas fa-file-alt"></i> Resume</a></li>
-                <li><a href="#projects"><i class="fas fa-server"></i> Projects</a></li>
-                <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                <li><a href="#home"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="#about"><i class="fas fa-user"></i> Обо мне</a></li>
+                <li><a href="#resume"><i class="fas fa-file-alt"></i> Резюме</a></li>
+                <li><a href="#projects"><i class="fas fa-server"></i> Проекты</a></li>
+                <li><a href="#contact"><i class="fas fa-envelope"></i> Обратная связь</a></li>
             </ul>
         </nav>
 
@@ -55,7 +61,7 @@
                     и погружаться в сложные легаси-системы или новые фичи. Моя цель — не просто писать работающий код,
                     а создавать надежные и масштабируемые бэкенд-сервисы»
                 </p>
-                
+                <br>
                 <div class="about-content-block">
                     <img src="/static/portfolio/img/photo1.jpg" alt="About Photo" class="about-photo">
                     
@@ -73,11 +79,15 @@
                         </div>
                         
                         <div class="technical-skills">
-                            <h3>Hard Skills</h3>
-                            <p><strong>Языки:</strong> Python, Golang</p>
-                            <p><strong>Фреймворки:</strong> Django, FastAPI</p>
-                            <p><strong>СУБД:</strong> PostgreSQL, Redis, SQLAlchemy</p>
-                            <p><strong>Инфраструктура:</strong> Docker, Celery, RabbitMQ, Kubernetes, </p>
+                            <h3>Soft Skills</h3>
+                            <p><strong>Командное взаимодействие:</strong> умею слушать, конструктивно обсуждать задачи 
+                                и аргументировать свои технические решения без токсичности.</p>
+                            <p><strong>Работа с неопределенностью: :</strong> не паникую, когда требования меняются «на лету» или 
+                                задача описана абстрактно — умею задавать правильные вопросы, чтобы прояснить детали.</p>
+                            <p><strong>Управление приоритетами:</strong> благодаря опыту в госсекторе, приучен соблюдать дедлайны 
+                                и грамотно распределять время между текучкой и важными проектами.</p>
+                            <p><strong>Внимание к деталям::</strong> привычка следовать установленным регламентам и 
+                                стандартам разработки. Фокусируюсь на читаемости кода и покрытии его проверками. </p>
                         </div>
                     </div>
                 </div>
@@ -88,28 +98,36 @@
                 <div class="underline"></div>
 
                 <p style="margin-bottom: 25px;">
-                    Я занимаюсь разработкой веб-приложений уже три года. Владею как стеком индустрии, так и академическими языками программирования.
+                    Основные технологии.
                 </p>
 
                 <div class="skills-grid">
                     <div class="skill-category">
-                        <h4>Backend</h4>
+                        <h4>Языки</h4>
                         <div class="tags">
-                            <span>Django</span><span>Scala</span><span>SQL</span><span>Java</span><span>C#</span>
+                            <span>Python</span><span>Golang</span>
                         </div>
                     </div>
                     
                     <div class="skill-category">
-                        <h4>Frontend</h4>
+                        <h4>Фреймворки</h4>
                         <div class="tags">
-                            <span>Angular</span><span>React</span><span>JavaScript</span><span>HTML/CSS</span>
+                            <span>Django</span><span>FastAPI</span>
                         </div>
                     </div>
                     
                     <div class="skill-category">
-                        <h4>Tools & Cloud</h4>
+                        <h4>Инфраструктура</h4>
                         <div class="tags">
-                            <span>AWS</span><span>Jenkins</span><span>Datadog</span><span>Git</span>
+                            <span>Redis</span><span>Celery</span><span>Prometheus</span><span>Git</span>
+                            <span>RabbitMQ</span><span>Docker</span><span>Grafana</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>Архитектура</h4>
+                        <div class="tags">
+                            <span>Микросервисная</span><span>Модульный монолит</span>
                         </div>
                     </div>
                 </div>
@@ -156,7 +174,7 @@
                 </div>
             </section>
 
-                        <!-- СЕКЦИЯ 4: PROJECTS (ДИНАМИЧЕСКАЯ ЧЕРЕЗ КОНТЕКСТ) -->
+                        <!-- СЕКЦИЯ № 4 - Проекты -->
             <section id="projects" class="content-section">
                 <h2>Проекты</h2>
                 <div class="underline"></div>
@@ -169,7 +187,6 @@
                     {% if projects %}
                         {% for project in projects %}
                             <div class="project-card dynamic-card">
-                                <!-- Иконка проекта (можно использовать динамическую иконку, если модель проекта это поддерживает, или использовать одну общую) -->
                                 <div class="project-icon-wrapper">
                                     <i class="fas fa-folder-open icon-large"></i> 
                                 </div>
@@ -210,29 +227,29 @@
                 </div>
             </section>
 
-            <!-- СЕКЦИЯ 5: CONTACT / JOB APPLICATION FORM (ВАША ФОРМА) -->
+            <!-- СЕКЦИЯ 5: Обратная связь -->
             <section id="contact" class="content-section">
-                <h2>Contact & Vacancies</h2>
+                <h2>Обратная связь</h2>
                 <div class="underline"></div>
                 
                 <div class="contact-form-container">
-                    <p class="form-prompt">Companies wishing to post a vacancy or reach out for collaboration, please use the form below.</p>
+                    <p class="form-prompt">Я открыт к новым предложениям и интересным задачам в бэкенд-разработке. Оставьте заявку, и мы обсудим, чем я могу быть полезен вашей команде.</p>
                     
                     <!-- ФОРМА DJANGO (Используем ModelForm: JoinVacancy) -->
                     <form method="post" class="join-form-area">
                         {% csrf_token %}
 
                         <!-- Отображение полей формы (стили будут заданы в CSS) -->
-                        <label for="{{ form.company_name.id_for_label }}">Company Name *</label>
+                        <label for="{{ form.company_name.id_for_label }}">Наименование организации *</label>
                         {{ form.company_name }}
 
                         <label for="{{ form.email.id_for_label }}">Email *</label>
                         {{ form.email }}
 
-                        <label for="{{ form.phone_number.id_for_label }}">Phone Number</label>
+                        <label for="{{ form.phone_number.id_for_label }}">Номер для связи</label>
                         {{ form.phone_number }}
 
-                        <label for="{{ form.message.id_for_label }}">Vacancy Details / Message *</label>
+                        <label for="{{ form.message.id_for_label }}">Сообщение *</label>
                         {{ form.message }}
                         
                         {% if form.errors %}
@@ -241,7 +258,7 @@
                             </div>
                         {% endif %}
 
-                        <button type="submit" class="submit-btn-contact">Submit Vacancy Offer</button>
+                        <button type="submit" class="submit-btn-contact">Отправить предложение о вакансии</button>
                     </form>
                 </div>
             </section>
@@ -251,10 +268,7 @@
     
     <footer>
         <div class="container footer-content">
-            <p>&copy; 2024 Your Name. All Rights Reserved.</p>
-            <p class="design-credit">
-                Design inspired by Joseph Rodman. Built with Django.
-            </p>
+            <p>&copy; 2026 Akimov Danil. Все права защищены.</p>
         </div>
     </footer>
 

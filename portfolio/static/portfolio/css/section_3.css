@@ -1,0 +1,76 @@
+/* Контейнер-линия */
+.resume-container {
+    border-left: 2px solid #1f5297; /* Синяя линия */
+    margin-left: 20px; /* Отступ от левого края */
+    padding-left: 30px; /* Расстояние между линией и контентом */
+}
+
+/* Каждый блок опыта */
+.resume-item {
+    position: relative; /* Важно для позиционирования точки */
+    margin-bottom: 40px; /* Расстояние между работами */
+}
+
+/* Кружочек на линии */
+.resume-item::before {
+    content: '';
+    position: absolute;
+    left: -40px; /* Настройка позиции точки на линии */
+    top: 0;
+    width: 15px;
+    height: 15px;
+    background: #fff;
+    border: 2px solid #1f5297;
+    border-radius: 50%;
+}
+
+/* Дата в сером блоке */
+.timeline-date {
+    display: inline-block;
+    background: #e4edf7;
+    padding: 5px 15px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin: 10px 0;
+    color: #050d18;
+}
+
+/* Контейнер для навыков */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.skill-category h4 {
+    margin-bottom: 15px;
+    color: #173b6c;
+    border-left: 3px solid #149ddd;
+    padding-left: 10px;
+}
+
+/* Красивые теги (badges) */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tags span {
+    background: #fff;
+    border: 1px solid #149ddd;
+    color: #149ddd;
+    padding: 6px 14px;
+    border-radius: 50px; /* Округлые края */
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* Эффект при наведении */
+.tags span:hover {
+    background: #149ddd;
+    color: #fff;
+    cursor: default;
+}

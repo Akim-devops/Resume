@@ -1,0 +1,24 @@
+/* ------------------------------------------------- */
+/* Секция № 5 (Контакты) */
+/* ------------------------------------------------- */
+.contact-form-container { max-width: 600px; }
+.join-form-area label { display: block; margin: 15px 0 5px; font-weight: bold; }
+.join-form-area input, .join-form-area textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dcdcdc;
+    border-radius: 4px;
+}
+.join-form-area textarea { height: 150px; }
+.submit-btn-contact {
+    margin-top: 20px;
+    background: #149ddd;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+}
+.submit-btn-contact:hover { background: #067fb0; }
+

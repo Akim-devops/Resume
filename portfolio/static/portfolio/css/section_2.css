@@ -1,0 +1,19 @@
+/* Правая часть (Контент) */
+.content { margin-left: 300px; width: calc(100% - 300px); }
+.content-section { padding: 60px 50px; }
+
+/* Заголовки */
+h2 { font-size: 32px; color: #173b6c; margin-bottom: 10px; }
+.underline { width: 50px; height: 3px; background: #149ddd; margin-bottom: 30px; }
+
+/* ------------------------------------------------- */
+/* Секция № 2 - Обо мне */
+/* ------------------------------------------------- */
+.about-content-block { display: flex; gap: 40px; }
+.about-photo { width: 300px; height: 300px; object-fit: cover; }
+.details-list { margin-bottom: 20px; }
+
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+.project-card { border: 1px solid #eee; padding: 20px; border-radius: 8px; transition: 0.3s; }
+.project-card:hover { border-color: #149ddd; }
+.icon-large { font-size: 40px; color: #149ddd; margin-bottom: 15px; }
